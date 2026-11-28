@@ -56,10 +56,8 @@ func TestBenchmarkWriteAmplification(t *testing.T) {
 	for _, sc := range scenarios {
 		dir := t.TempDir()
 		dataDir := filepath.Join(dir, "data")
-		walDir := dataDir + WALDirectorySuffix
-
-		// Open LSM tree with WAL fsync enabled
-		lsm, err := Open(dataDir, 8192, true)
+		// Open LSM tree
+		lsm, err := Open(dataDir, 8192)
 		if err != nil {
 			t.Fatalf("Open failed: %v", err)
 		}
@@ -91,7 +89,7 @@ func TestBenchmarkWriteAmplification(t *testing.T) {
 		}
 		duration := time.Since(startTime)
 
-		walSize, _ := getDirSize(walDir)
+		walSize := int64(0) // WAL is not part of the LSM tree anymore
 		sstSize, _ := getDirSize(dataDir)
 		totalDiskBytes := walSize + sstSize
 		waf := float64(totalDiskBytes) / float64(logicalUserBytes)
@@ -141,7 +139,7 @@ func TestBenchmarkReadAmplification(t *testing.T) {
 	dataDir := filepath.Join(dir, "data")
 
 	// Create an LSM tree and populate with multi-level SSTables
-	lsm, err := Open(dataDir, 4096, true)
+	lsm, err := Open(dataDir, 4096)
 	if err != nil {
 		t.Fatalf("Open failed: %v", err)
 	}
@@ -326,7 +324,7 @@ func TestBenchmarkReadAmplification(t *testing.T) {
 
 func BenchmarkPutSequential(b *testing.B) {
 	dir := b.TempDir()
-	lsm, err := Open(filepath.Join(dir, "data"), 32768, false)
+	lsm, err := Open(filepath.Join(dir, "data"), 32768)
 	if err != nil {
 		b.Fatal(err)
 	}
@@ -342,7 +340,7 @@ func BenchmarkPutSequential(b *testing.B) {
 
 func BenchmarkPutRandom(b *testing.B) {
 	dir := b.TempDir()
-	lsm, err := Open(filepath.Join(dir, "data"), 32768, false)
+	lsm, err := Open(filepath.Join(dir, "data"), 32768)
 	if err != nil {
 		b.Fatal(err)
 	}
@@ -358,7 +356,7 @@ func BenchmarkPutRandom(b *testing.B) {
 
 func BenchmarkGetHit(b *testing.B) {
 	dir := b.TempDir()
-	lsm, err := Open(filepath.Join(dir, "data"), 32768, false)
+	lsm, err := Open(filepath.Join(dir, "data"), 32768)
 	if err != nil {
 		b.Fatal(err)
 	}
@@ -379,7 +377,7 @@ func BenchmarkGetHit(b *testing.B) {
 
 func BenchmarkGetMissBloomFilter(b *testing.B) {
 	dir := b.TempDir()
-	lsm, err := Open(filepath.Join(dir, "data"), 32768, false)
+	lsm, err := Open(filepath.Join(dir, "data"), 32768)
 	if err != nil {
 		b.Fatal(err)
 	}
@@ -399,7 +397,7 @@ func BenchmarkGetMissBloomFilter(b *testing.B) {
 
 func BenchmarkRangeScan(b *testing.B) {
 	dir := b.TempDir()
-	lsm, err := Open(filepath.Join(dir, "data"), 32768, false)
+	lsm, err := Open(filepath.Join(dir, "data"), 32768)
 	if err != nil {
 		b.Fatal(err)
 	}

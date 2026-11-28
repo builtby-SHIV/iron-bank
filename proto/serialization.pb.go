@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.0
-// source: serialization.proto
+// source: proto/serialization.proto
 
 package proto
 
@@ -54,11 +54,11 @@ func (x Command) String() string {
 }
 
 func (Command) Descriptor() protoreflect.EnumDescriptor {
-	return file_serialization_proto_enumTypes[0].Descriptor()
+	return file_proto_serialization_proto_enumTypes[0].Descriptor()
 }
 
 func (Command) Type() protoreflect.EnumType {
-	return &file_serialization_proto_enumTypes[0]
+	return &file_proto_serialization_proto_enumTypes[0]
 }
 
 func (x Command) Number() protoreflect.EnumNumber {
@@ -67,7 +67,7 @@ func (x Command) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Command.Descriptor instead.
 func (Command) EnumDescriptor() ([]byte, []int) {
-	return file_serialization_proto_rawDescGZIP(), []int{0}
+	return file_proto_serialization_proto_rawDescGZIP(), []int{0}
 }
 
 type BloomFilter struct {
@@ -80,7 +80,7 @@ type BloomFilter struct {
 
 func (x *BloomFilter) Reset() {
 	*x = BloomFilter{}
-	mi := &file_serialization_proto_msgTypes[0]
+	mi := &file_proto_serialization_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -92,7 +92,7 @@ func (x *BloomFilter) String() string {
 func (*BloomFilter) ProtoMessage() {}
 
 func (x *BloomFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_serialization_proto_msgTypes[0]
+	mi := &file_proto_serialization_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -105,7 +105,7 @@ func (x *BloomFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BloomFilter.ProtoReflect.Descriptor instead.
 func (*BloomFilter) Descriptor() ([]byte, []int) {
-	return file_serialization_proto_rawDescGZIP(), []int{0}
+	return file_proto_serialization_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *BloomFilter) GetBitSet() []bool {
@@ -132,7 +132,7 @@ type IndexEntry struct {
 
 func (x *IndexEntry) Reset() {
 	*x = IndexEntry{}
-	mi := &file_serialization_proto_msgTypes[1]
+	mi := &file_proto_serialization_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -144,7 +144,7 @@ func (x *IndexEntry) String() string {
 func (*IndexEntry) ProtoMessage() {}
 
 func (x *IndexEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_serialization_proto_msgTypes[1]
+	mi := &file_proto_serialization_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -157,7 +157,7 @@ func (x *IndexEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IndexEntry.ProtoReflect.Descriptor instead.
 func (*IndexEntry) Descriptor() ([]byte, []int) {
-	return file_serialization_proto_rawDescGZIP(), []int{1}
+	return file_proto_serialization_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *IndexEntry) GetKey() string {
@@ -183,7 +183,7 @@ type Index struct {
 
 func (x *Index) Reset() {
 	*x = Index{}
-	mi := &file_serialization_proto_msgTypes[2]
+	mi := &file_proto_serialization_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -195,7 +195,7 @@ func (x *Index) String() string {
 func (*Index) ProtoMessage() {}
 
 func (x *Index) ProtoReflect() protoreflect.Message {
-	mi := &file_serialization_proto_msgTypes[2]
+	mi := &file_proto_serialization_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -208,7 +208,7 @@ func (x *Index) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Index.ProtoReflect.Descriptor instead.
 func (*Index) Descriptor() ([]byte, []int) {
-	return file_serialization_proto_rawDescGZIP(), []int{2}
+	return file_proto_serialization_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *Index) GetEntries() []*IndexEntry {
@@ -230,7 +230,7 @@ type LSMEntry struct {
 
 func (x *LSMEntry) Reset() {
 	*x = LSMEntry{}
-	mi := &file_serialization_proto_msgTypes[3]
+	mi := &file_proto_serialization_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -242,7 +242,7 @@ func (x *LSMEntry) String() string {
 func (*LSMEntry) ProtoMessage() {}
 
 func (x *LSMEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_serialization_proto_msgTypes[3]
+	mi := &file_proto_serialization_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -255,7 +255,7 @@ func (x *LSMEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LSMEntry.ProtoReflect.Descriptor instead.
 func (*LSMEntry) Descriptor() ([]byte, []int) {
-	return file_serialization_proto_rawDescGZIP(), []int{3}
+	return file_proto_serialization_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *LSMEntry) GetKey() string {
@@ -286,66 +286,6 @@ func (x *LSMEntry) GetTimestamp() int64 {
 	return 0
 }
 
-type KVPair struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Key           string                 `protobuf:"bytes,1,opt,name=Key,proto3" json:"Key,omitempty"`
-	Value         string                 `protobuf:"bytes,2,opt,name=Value,proto3" json:"Value,omitempty"`
-	Command       Command                `protobuf:"varint,3,opt,name=command,proto3,enum=proto.Command" json:"command,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *KVPair) Reset() {
-	*x = KVPair{}
-	mi := &file_serialization_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *KVPair) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*KVPair) ProtoMessage() {}
-
-func (x *KVPair) ProtoReflect() protoreflect.Message {
-	mi := &file_serialization_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use KVPair.ProtoReflect.Descriptor instead.
-func (*KVPair) Descriptor() ([]byte, []int) {
-	return file_serialization_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *KVPair) GetKey() string {
-	if x != nil {
-		return x.Key
-	}
-	return ""
-}
-
-func (x *KVPair) GetValue() string {
-	if x != nil {
-		return x.Value
-	}
-	return ""
-}
-
-func (x *KVPair) GetCommand() Command {
-	if x != nil {
-		return x.Command
-	}
-	return Command_PUT
-}
-
 type WALEntry struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Index         uint64                 `protobuf:"varint,1,opt,name=Index,proto3" json:"Index,omitempty"`
@@ -359,7 +299,7 @@ type WALEntry struct {
 
 func (x *WALEntry) Reset() {
 	*x = WALEntry{}
-	mi := &file_serialization_proto_msgTypes[5]
+	mi := &file_proto_serialization_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -371,7 +311,7 @@ func (x *WALEntry) String() string {
 func (*WALEntry) ProtoMessage() {}
 
 func (x *WALEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_serialization_proto_msgTypes[5]
+	mi := &file_proto_serialization_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -384,7 +324,7 @@ func (x *WALEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WALEntry.ProtoReflect.Descriptor instead.
 func (*WALEntry) Descriptor() ([]byte, []int) {
-	return file_serialization_proto_rawDescGZIP(), []int{5}
+	return file_proto_serialization_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *WALEntry) GetIndex() uint64 {
@@ -422,419 +362,11 @@ func (x *WALEntry) GetCommand() Command {
 	return Command_PUT
 }
 
-type RaftLog struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Index         uint64                 `protobuf:"varint,1,opt,name=Index,proto3" json:"Index,omitempty"`
-	Term          uint64                 `protobuf:"varint,2,opt,name=Term,proto3" json:"Term,omitempty"`
-	Key           string                 `protobuf:"bytes,3,opt,name=key,proto3" json:"key,omitempty"`
-	Value         []byte                 `protobuf:"bytes,4,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	CRC           uint32                 `protobuf:"varint,5,opt,name=CRC,proto3" json:"CRC,omitempty"`
-	Command       Command                `protobuf:"varint,6,opt,name=command,proto3,enum=proto.Command" json:"command,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
+var File_proto_serialization_proto protoreflect.FileDescriptor
 
-func (x *RaftLog) Reset() {
-	*x = RaftLog{}
-	mi := &file_serialization_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RaftLog) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RaftLog) ProtoMessage() {}
-
-func (x *RaftLog) ProtoReflect() protoreflect.Message {
-	mi := &file_serialization_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RaftLog.ProtoReflect.Descriptor instead.
-func (*RaftLog) Descriptor() ([]byte, []int) {
-	return file_serialization_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *RaftLog) GetIndex() uint64 {
-	if x != nil {
-		return x.Index
-	}
-	return 0
-}
-
-func (x *RaftLog) GetTerm() uint64 {
-	if x != nil {
-		return x.Term
-	}
-	return 0
-}
-
-func (x *RaftLog) GetKey() string {
-	if x != nil {
-		return x.Key
-	}
-	return ""
-}
-
-func (x *RaftLog) GetValue() []byte {
-	if x != nil {
-		return x.Value
-	}
-	return nil
-}
-
-func (x *RaftLog) GetCRC() uint32 {
-	if x != nil {
-		return x.CRC
-	}
-	return 0
-}
-
-func (x *RaftLog) GetCommand() Command {
-	if x != nil {
-		return x.Command
-	}
-	return Command_PUT
-}
-
-type AppendEntriesArgs struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Term          uint64                 `protobuf:"varint,1,opt,name=Term,proto3" json:"Term,omitempty"`
-	LeaderID      uint64                 `protobuf:"varint,2,opt,name=LeaderID,proto3" json:"LeaderID,omitempty"`
-	PrevLogIndex  uint64                 `protobuf:"varint,3,opt,name=PrevLogIndex,proto3" json:"PrevLogIndex,omitempty"`
-	PrevLogTerm   uint64                 `protobuf:"varint,4,opt,name=PrevLogTerm,proto3" json:"PrevLogTerm,omitempty"`
-	LeaderCommit  uint64                 `protobuf:"varint,5,opt,name=LeaderCommit,proto3" json:"LeaderCommit,omitempty"`
-	Entries       []*KVPair              `protobuf:"bytes,6,rep,name=Entries,proto3" json:"Entries,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AppendEntriesArgs) Reset() {
-	*x = AppendEntriesArgs{}
-	mi := &file_serialization_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AppendEntriesArgs) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AppendEntriesArgs) ProtoMessage() {}
-
-func (x *AppendEntriesArgs) ProtoReflect() protoreflect.Message {
-	mi := &file_serialization_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AppendEntriesArgs.ProtoReflect.Descriptor instead.
-func (*AppendEntriesArgs) Descriptor() ([]byte, []int) {
-	return file_serialization_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *AppendEntriesArgs) GetTerm() uint64 {
-	if x != nil {
-		return x.Term
-	}
-	return 0
-}
-
-func (x *AppendEntriesArgs) GetLeaderID() uint64 {
-	if x != nil {
-		return x.LeaderID
-	}
-	return 0
-}
-
-func (x *AppendEntriesArgs) GetPrevLogIndex() uint64 {
-	if x != nil {
-		return x.PrevLogIndex
-	}
-	return 0
-}
-
-func (x *AppendEntriesArgs) GetPrevLogTerm() uint64 {
-	if x != nil {
-		return x.PrevLogTerm
-	}
-	return 0
-}
-
-func (x *AppendEntriesArgs) GetLeaderCommit() uint64 {
-	if x != nil {
-		return x.LeaderCommit
-	}
-	return 0
-}
-
-func (x *AppendEntriesArgs) GetEntries() []*KVPair {
-	if x != nil {
-		return x.Entries
-	}
-	return nil
-}
-
-type AppendEntriesReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Term          uint64                 `protobuf:"varint,1,opt,name=Term,proto3" json:"Term,omitempty"`
-	ConflictIndex uint64                 `protobuf:"varint,2,opt,name=ConflictIndex,proto3" json:"ConflictIndex,omitempty"`
-	ConflictTerm  uint64                 `protobuf:"varint,3,opt,name=ConflictTerm,proto3" json:"ConflictTerm,omitempty"`
-	Success       bool                   `protobuf:"varint,4,opt,name=Success,proto3" json:"Success,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AppendEntriesReply) Reset() {
-	*x = AppendEntriesReply{}
-	mi := &file_serialization_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AppendEntriesReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AppendEntriesReply) ProtoMessage() {}
-
-func (x *AppendEntriesReply) ProtoReflect() protoreflect.Message {
-	mi := &file_serialization_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AppendEntriesReply.ProtoReflect.Descriptor instead.
-func (*AppendEntriesReply) Descriptor() ([]byte, []int) {
-	return file_serialization_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *AppendEntriesReply) GetTerm() uint64 {
-	if x != nil {
-		return x.Term
-	}
-	return 0
-}
-
-func (x *AppendEntriesReply) GetConflictIndex() uint64 {
-	if x != nil {
-		return x.ConflictIndex
-	}
-	return 0
-}
-
-func (x *AppendEntriesReply) GetConflictTerm() uint64 {
-	if x != nil {
-		return x.ConflictTerm
-	}
-	return 0
-}
-
-func (x *AppendEntriesReply) GetSuccess() bool {
-	if x != nil {
-		return x.Success
-	}
-	return false
-}
-
-type RequestVoteArgs struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Term          uint64                 `protobuf:"varint,1,opt,name=Term,proto3" json:"Term,omitempty"`
-	CandidateID   uint64                 `protobuf:"varint,2,opt,name=CandidateID,proto3" json:"CandidateID,omitempty"`
-	LastLogIndex  uint64                 `protobuf:"varint,3,opt,name=LastLogIndex,proto3" json:"LastLogIndex,omitempty"`
-	LastLogTerm   uint64                 `protobuf:"varint,4,opt,name=LastLogTerm,proto3" json:"LastLogTerm,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RequestVoteArgs) Reset() {
-	*x = RequestVoteArgs{}
-	mi := &file_serialization_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RequestVoteArgs) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RequestVoteArgs) ProtoMessage() {}
-
-func (x *RequestVoteArgs) ProtoReflect() protoreflect.Message {
-	mi := &file_serialization_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RequestVoteArgs.ProtoReflect.Descriptor instead.
-func (*RequestVoteArgs) Descriptor() ([]byte, []int) {
-	return file_serialization_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *RequestVoteArgs) GetTerm() uint64 {
-	if x != nil {
-		return x.Term
-	}
-	return 0
-}
-
-func (x *RequestVoteArgs) GetCandidateID() uint64 {
-	if x != nil {
-		return x.CandidateID
-	}
-	return 0
-}
-
-func (x *RequestVoteArgs) GetLastLogIndex() uint64 {
-	if x != nil {
-		return x.LastLogIndex
-	}
-	return 0
-}
-
-func (x *RequestVoteArgs) GetLastLogTerm() uint64 {
-	if x != nil {
-		return x.LastLogTerm
-	}
-	return 0
-}
-
-type RequestVoteReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Term          uint64                 `protobuf:"varint,1,opt,name=Term,proto3" json:"Term,omitempty"`
-	VoteGranted   bool                   `protobuf:"varint,2,opt,name=VoteGranted,proto3" json:"VoteGranted,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RequestVoteReply) Reset() {
-	*x = RequestVoteReply{}
-	mi := &file_serialization_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RequestVoteReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RequestVoteReply) ProtoMessage() {}
-
-func (x *RequestVoteReply) ProtoReflect() protoreflect.Message {
-	mi := &file_serialization_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RequestVoteReply.ProtoReflect.Descriptor instead.
-func (*RequestVoteReply) Descriptor() ([]byte, []int) {
-	return file_serialization_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *RequestVoteReply) GetTerm() uint64 {
-	if x != nil {
-		return x.Term
-	}
-	return 0
-}
-
-func (x *RequestVoteReply) GetVoteGranted() bool {
-	if x != nil {
-		return x.VoteGranted
-	}
-	return false
-}
-
-type RaftState struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Term          uint64                 `protobuf:"varint,1,opt,name=Term,proto3" json:"Term,omitempty"`
-	VotedFor      string                 `protobuf:"bytes,2,opt,name=VotedFor,proto3" json:"VotedFor,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RaftState) Reset() {
-	*x = RaftState{}
-	mi := &file_serialization_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RaftState) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RaftState) ProtoMessage() {}
-
-func (x *RaftState) ProtoReflect() protoreflect.Message {
-	mi := &file_serialization_proto_msgTypes[11]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RaftState.ProtoReflect.Descriptor instead.
-func (*RaftState) Descriptor() ([]byte, []int) {
-	return file_serialization_proto_rawDescGZIP(), []int{11}
-}
-
-func (x *RaftState) GetTerm() uint64 {
-	if x != nil {
-		return x.Term
-	}
-	return 0
-}
-
-func (x *RaftState) GetVotedFor() string {
-	if x != nil {
-		return x.VotedFor
-	}
-	return ""
-}
-
-var File_serialization_proto protoreflect.FileDescriptor
-
-const file_serialization_proto_rawDesc = "" +
+const file_proto_serialization_proto_rawDesc = "" +
 	"\n" +
-	"\x13serialization.proto\x12\x05proto\"9\n" +
+	"\x19proto/serialization.proto\x12\x05proto\"9\n" +
 	"\vBloomFilter\x12\x16\n" +
 	"\x06bitSet\x18\x01 \x03(\bR\x06bitSet\x12\x12\n" +
 	"\x04size\x18\x02 \x01(\x03R\x04size\"6\n" +
@@ -849,49 +381,14 @@ const file_serialization_proto_rawDesc = "" +
 	"\acommand\x18\x02 \x01(\x0e2\x0e.proto.CommandR\acommand\x12\x19\n" +
 	"\x05value\x18\x03 \x01(\fH\x00R\x05value\x88\x01\x01\x12\x1c\n" +
 	"\ttimestamp\x18\x04 \x01(\x03R\ttimestampB\b\n" +
-	"\x06_value\"Z\n" +
-	"\x06KVPair\x12\x10\n" +
-	"\x03Key\x18\x01 \x01(\tR\x03Key\x12\x14\n" +
-	"\x05Value\x18\x02 \x01(\tR\x05Value\x12(\n" +
-	"\acommand\x18\x03 \x01(\x0e2\x0e.proto.CommandR\acommand\"\x93\x01\n" +
+	"\x06_value\"\x93\x01\n" +
 	"\bWALEntry\x12\x14\n" +
 	"\x05Index\x18\x01 \x01(\x04R\x05Index\x12\x10\n" +
 	"\x03key\x18\x02 \x01(\tR\x03key\x12\x19\n" +
 	"\x05value\x18\x03 \x01(\fH\x00R\x05value\x88\x01\x01\x12\x10\n" +
 	"\x03CRC\x18\x04 \x01(\rR\x03CRC\x12(\n" +
 	"\acommand\x18\x05 \x01(\x0e2\x0e.proto.CommandR\acommandB\b\n" +
-	"\x06_value\"\xa6\x01\n" +
-	"\aRaftLog\x12\x14\n" +
-	"\x05Index\x18\x01 \x01(\x04R\x05Index\x12\x12\n" +
-	"\x04Term\x18\x02 \x01(\x04R\x04Term\x12\x10\n" +
-	"\x03key\x18\x03 \x01(\tR\x03key\x12\x19\n" +
-	"\x05value\x18\x04 \x01(\fH\x00R\x05value\x88\x01\x01\x12\x10\n" +
-	"\x03CRC\x18\x05 \x01(\rR\x03CRC\x12(\n" +
-	"\acommand\x18\x06 \x01(\x0e2\x0e.proto.CommandR\acommandB\b\n" +
-	"\x06_value\"\xd6\x01\n" +
-	"\x11AppendEntriesArgs\x12\x12\n" +
-	"\x04Term\x18\x01 \x01(\x04R\x04Term\x12\x1a\n" +
-	"\bLeaderID\x18\x02 \x01(\x04R\bLeaderID\x12\"\n" +
-	"\fPrevLogIndex\x18\x03 \x01(\x04R\fPrevLogIndex\x12 \n" +
-	"\vPrevLogTerm\x18\x04 \x01(\x04R\vPrevLogTerm\x12\"\n" +
-	"\fLeaderCommit\x18\x05 \x01(\x04R\fLeaderCommit\x12'\n" +
-	"\aEntries\x18\x06 \x03(\v2\r.proto.KVPairR\aEntries\"\x8c\x01\n" +
-	"\x12AppendEntriesReply\x12\x12\n" +
-	"\x04Term\x18\x01 \x01(\x04R\x04Term\x12$\n" +
-	"\rConflictIndex\x18\x02 \x01(\x04R\rConflictIndex\x12\"\n" +
-	"\fConflictTerm\x18\x03 \x01(\x04R\fConflictTerm\x12\x18\n" +
-	"\aSuccess\x18\x04 \x01(\bR\aSuccess\"\x8d\x01\n" +
-	"\x0fRequestVoteArgs\x12\x12\n" +
-	"\x04Term\x18\x01 \x01(\x04R\x04Term\x12 \n" +
-	"\vCandidateID\x18\x02 \x01(\x04R\vCandidateID\x12\"\n" +
-	"\fLastLogIndex\x18\x03 \x01(\x04R\fLastLogIndex\x12 \n" +
-	"\vLastLogTerm\x18\x04 \x01(\x04R\vLastLogTerm\"H\n" +
-	"\x10RequestVoteReply\x12\x12\n" +
-	"\x04Term\x18\x01 \x01(\x04R\x04Term\x12 \n" +
-	"\vVoteGranted\x18\x02 \x01(\bR\vVoteGranted\";\n" +
-	"\tRaftState\x12\x12\n" +
-	"\x04Term\x18\x01 \x01(\x04R\x04Term\x12\x1a\n" +
-	"\bVotedFor\x18\x02 \x01(\tR\bVotedFor*-\n" +
+	"\x06_value*-\n" +
 	"\aCommand\x12\a\n" +
 	"\x03PUT\x10\x00\x12\n" +
 	"\n" +
@@ -899,72 +396,61 @@ const file_serialization_proto_rawDesc = "" +
 	"\tWRITE_SST\x10\x02B\x11Z\x0firon-bank/protob\x06proto3"
 
 var (
-	file_serialization_proto_rawDescOnce sync.Once
-	file_serialization_proto_rawDescData []byte
+	file_proto_serialization_proto_rawDescOnce sync.Once
+	file_proto_serialization_proto_rawDescData []byte
 )
 
-func file_serialization_proto_rawDescGZIP() []byte {
-	file_serialization_proto_rawDescOnce.Do(func() {
-		file_serialization_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_serialization_proto_rawDesc), len(file_serialization_proto_rawDesc)))
+func file_proto_serialization_proto_rawDescGZIP() []byte {
+	file_proto_serialization_proto_rawDescOnce.Do(func() {
+		file_proto_serialization_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_proto_serialization_proto_rawDesc), len(file_proto_serialization_proto_rawDesc)))
 	})
-	return file_serialization_proto_rawDescData
+	return file_proto_serialization_proto_rawDescData
 }
 
-var file_serialization_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_serialization_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
-var file_serialization_proto_goTypes = []any{
-	(Command)(0),               // 0: proto.Command
-	(*BloomFilter)(nil),        // 1: proto.BloomFilter
-	(*IndexEntry)(nil),         // 2: proto.IndexEntry
-	(*Index)(nil),              // 3: proto.Index
-	(*LSMEntry)(nil),           // 4: proto.LSMEntry
-	(*KVPair)(nil),             // 5: proto.KVPair
-	(*WALEntry)(nil),           // 6: proto.WALEntry
-	(*RaftLog)(nil),            // 7: proto.RaftLog
-	(*AppendEntriesArgs)(nil),  // 8: proto.AppendEntriesArgs
-	(*AppendEntriesReply)(nil), // 9: proto.AppendEntriesReply
-	(*RequestVoteArgs)(nil),    // 10: proto.RequestVoteArgs
-	(*RequestVoteReply)(nil),   // 11: proto.RequestVoteReply
-	(*RaftState)(nil),          // 12: proto.RaftState
+var file_proto_serialization_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_proto_serialization_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_proto_serialization_proto_goTypes = []any{
+	(Command)(0),        // 0: proto.Command
+	(*BloomFilter)(nil), // 1: proto.BloomFilter
+	(*IndexEntry)(nil),  // 2: proto.IndexEntry
+	(*Index)(nil),       // 3: proto.Index
+	(*LSMEntry)(nil),    // 4: proto.LSMEntry
+	(*WALEntry)(nil),    // 5: proto.WALEntry
 }
-var file_serialization_proto_depIdxs = []int32{
+var file_proto_serialization_proto_depIdxs = []int32{
 	2, // 0: proto.Index.entries:type_name -> proto.IndexEntry
 	0, // 1: proto.LSMEntry.command:type_name -> proto.Command
-	0, // 2: proto.KVPair.command:type_name -> proto.Command
-	0, // 3: proto.WALEntry.command:type_name -> proto.Command
-	0, // 4: proto.RaftLog.command:type_name -> proto.Command
-	5, // 5: proto.AppendEntriesArgs.Entries:type_name -> proto.KVPair
-	6, // [6:6] is the sub-list for method output_type
-	6, // [6:6] is the sub-list for method input_type
-	6, // [6:6] is the sub-list for extension type_name
-	6, // [6:6] is the sub-list for extension extendee
-	0, // [0:6] is the sub-list for field type_name
+	0, // 2: proto.WALEntry.command:type_name -> proto.Command
+	3, // [3:3] is the sub-list for method output_type
+	3, // [3:3] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
-func init() { file_serialization_proto_init() }
-func file_serialization_proto_init() {
-	if File_serialization_proto != nil {
+func init() { file_proto_serialization_proto_init() }
+func file_proto_serialization_proto_init() {
+	if File_proto_serialization_proto != nil {
 		return
 	}
-	file_serialization_proto_msgTypes[3].OneofWrappers = []any{}
-	file_serialization_proto_msgTypes[5].OneofWrappers = []any{}
-	file_serialization_proto_msgTypes[6].OneofWrappers = []any{}
+	file_proto_serialization_proto_msgTypes[3].OneofWrappers = []any{}
+	file_proto_serialization_proto_msgTypes[4].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_serialization_proto_rawDesc), len(file_serialization_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_serialization_proto_rawDesc), len(file_proto_serialization_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   12,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
-		GoTypes:           file_serialization_proto_goTypes,
-		DependencyIndexes: file_serialization_proto_depIdxs,
-		EnumInfos:         file_serialization_proto_enumTypes,
-		MessageInfos:      file_serialization_proto_msgTypes,
+		GoTypes:           file_proto_serialization_proto_goTypes,
+		DependencyIndexes: file_proto_serialization_proto_depIdxs,
+		EnumInfos:         file_proto_serialization_proto_enumTypes,
+		MessageInfos:      file_proto_serialization_proto_msgTypes,
 	}.Build()
-	File_serialization_proto = out.File
-	file_serialization_proto_goTypes = nil
-	file_serialization_proto_depIdxs = nil
+	File_proto_serialization_proto = out.File
+	file_proto_serialization_proto_goTypes = nil
+	file_proto_serialization_proto_depIdxs = nil
 }

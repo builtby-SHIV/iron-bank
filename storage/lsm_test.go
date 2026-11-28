@@ -171,7 +171,7 @@ func TestWAL(t *testing.T) {
 
 	// Write entries triggering rotation
 	for i := 0; i < 20; i++ {
-		err := wal.WriteEntry(proto.Command_PUT, fmt.Sprintf("k-%03d", i), []byte(fmt.Sprintf("v-%03d", i)), 0, false)
+		err := wal.WriteEntry(proto.Command_PUT, fmt.Sprintf("k-%03d", i), []byte(fmt.Sprintf("v-%03d", i)))
 		if err != nil {
 			t.Fatalf("failed to write wal entry: %v", err)
 		}
@@ -226,7 +226,7 @@ func TestWAL(t *testing.T) {
 func TestLSMTreeBasicAndPersistence(t *testing.T) {
 	dir := t.TempDir()
 
-	lsm, err := Open(dir, 100, true)
+	lsm, err := Open(dir, 100)
 	if err != nil {
 		t.Fatalf("failed to open lsm: %v", err)
 	}
@@ -292,7 +292,7 @@ func TestLSMTreeBasicAndPersistence(t *testing.T) {
 	}
 
 	// Reopen with WAL recovery and verify data survived!
-	lsm2, err := Open(dir, 100, true)
+	lsm2, err := Open(dir, 100)
 	if err != nil {
 		t.Fatalf("reopen failed: %v", err)
 	}
@@ -314,7 +314,7 @@ func TestLSMTreeCompactionAndShutdown(t *testing.T) {
 	dir := t.TempDir()
 
 	// Small memtable size so flushes happen frequently
-	lsm, err := Open(dir, 50, true)
+	lsm, err := Open(dir, 50)
 	if err != nil {
 		t.Fatalf("failed to open lsm: %v", err)
 	}
@@ -344,7 +344,7 @@ func TestLSMTreeCompactionAndShutdown(t *testing.T) {
 
 func TestConcurrentReadsAndWrites(t *testing.T) {
 	dir := t.TempDir()
-	lsm, err := Open(dir, 100, true)
+	lsm, err := Open(dir, 100)
 	if err != nil {
 		t.Fatalf("failed to open lsm: %v", err)
 	}
@@ -385,7 +385,7 @@ func TestConcurrentReadsAndWrites(t *testing.T) {
 func TestTombstonePreservedDuringCompaction(t *testing.T) {
 	dir := t.TempDir()
 
-	lsm, err := Open(dir, 50, true)
+	lsm, err := Open(dir, 50)
 	if err != nil {
 		t.Fatalf("failed to open lsm: %v", err)
 	}
